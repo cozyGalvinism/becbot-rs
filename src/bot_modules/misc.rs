@@ -17,8 +17,12 @@ lazy_static! {
 
     static ref FLIPCOIN_RESPONSES: Vec<&'static str> = vec![
         "You lose.",
-        "it's /coinflip",
-        "GAMBLING? In MY good christian server???"
+        "It's /coinflip",
+        "You dropped the coin. It's gone.",
+    ];
+    static ref COINFLIP_RESPONSES: Vec<&'static str> = vec![
+        "The coin lands heads up.",
+        "The coin lands tails up.",
     ];
 }
 
@@ -165,7 +169,7 @@ pub async fn catenativedoomsdaydicecascader(ctx: Context<'_>) -> Result<(), Erro
         reply.edit(ctx, |m| {
             m.embed(|e| {
                 e.title("CATENATIVE DOOMSDAY DICE CASCADER").description(
-                    "You failed to press the **PRIME BUBBLE**, the device staying turned off.",
+                    "You failed to press the **PRIME BUBBLE**, the device remains inactive.",
                 )
                 .image("https://galvinism.ink/cddc_inactive.png")
             })
@@ -333,7 +337,7 @@ pub async fn ping(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
-/// you know what this does
+/// You will not get a real coin flip result
 #[command(slash_command, prefix_command)]
 pub async fn flipcoin(ctx: Context<'_>) -> Result<(), Error> {
     let result = rand::thread_rng().gen_range(0..FLIPCOIN_RESPONSES.len());
@@ -342,10 +346,11 @@ pub async fn flipcoin(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
-/// you know what this does, too
+/// you will get a real coin flip result
 #[command(slash_command)]
 pub async fn coinflip(ctx: Context<'_>) -> Result<(), Error> {
-    ctx.say("it's !flipcoin").await?;
+    let result = rand::thread_rng().gen_range(0..COINFLIP_RESPONSES.len());
+    ctx.say(COINFLIP_RESPONSES[result]).await?;
 
     Ok(())
 }
@@ -366,13 +371,13 @@ pub async fn banappeal(ctx: Context<'_>) -> Result<(), Error> {
     Ok(())
 }
 
-/// no
-#[command(slash_command, prefix_command)]
-pub async fn addjohn(ctx: Context<'_>) -> Result<(), Error> {
-    ctx.say("no").await?;
+/// no, just no
+//#[command(slash_command, prefix_command)]
+//pub async fn addjohn(ctx: Context<'_>) -> Result<(), Error> {
+//    ctx.say("no").await?;
 
-    Ok(())
-}
+//    Ok(())
+//}
 
 /// do u kno da wae
 #[command(slash_command, prefix_command)]
@@ -385,7 +390,7 @@ pub async fn ohno(ctx: Context<'_>) -> Result<(), Error> {
 /// Post the link to the radio
 #[command(slash_command, prefix_command)]
 pub async fn radio(ctx: Context<'_>) -> Result<(), Error> {
-    ctx.say("https://www.youtube.com/luminantAegis/live").await?;
+    ctx.say("https://www.radiomast.app/lumiradio").await?;
 
     Ok(())
 }
@@ -393,7 +398,7 @@ pub async fn radio(ctx: Context<'_>) -> Result<(), Error> {
 /// No roleplaying in my server
 #[command(slash_command, prefix_command)]
 pub async fn rp(ctx: Context<'_>) -> Result<(), Error> {
-    ctx.say("We all know role playing isn't allowed here, so you must be looking for this instead! https://mspfa.com/?s=25171&p=1").await?;
+    ctx.say("https://media1.tenor.com/m/ndyUHNVIG_AAAAAd/penguin-sign-penguin.gif").await?;
 
     Ok(())
 }
