@@ -23,7 +23,7 @@ pub async fn handle_message(ctx: &serenity::Context, _: &poise::FrameworkContext
     }
 
     // F
-    if message.content.to_lowercase().starts_with("f ") || message.content.to_lowercase() == "f"  {
+    if message.content.to_lowercase().starts_with("f ") {
         message.reply_ping(ctx, ":regional_indicator_f:").await?;
         return Ok(());
     }
@@ -58,18 +58,6 @@ pub async fn handle_message(ctx: &serenity::Context, _: &poise::FrameworkContext
         return Ok(());
     }
 
-    if message.content.to_lowercase().contains("radio lags") || message.content.to_lowercase().contains("radio is lagging") {
-        let lumi_user = ctx.http.get_user(84774207140945920).await.ok();
-        let mention: String = if let Some(user) = lumi_user {
-            user.mention().to_string()
-        } else {
-            "<@84774207140945920>".to_string()
-        };
-
-        message.reply_ping(ctx, mention).await?;
-        message.reply_ping(ctx, "https://media.discordapp.net/attachments/551868267099193374/768520702402887710/unknown.png").await?;
-        return Ok(());
-    }
 
     // Mod only responses
     let roles = ctx.http.get_guild_roles(message.guild_id.unwrap().0).await?;
